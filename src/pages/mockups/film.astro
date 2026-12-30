@@ -1,0 +1,439 @@
+---
+import MockupHead from '../../components/mockups/MockupHead.astro';
+import MockupSwitcher from '../../components/mockups/MockupSwitcher.astro';
+import Wordmark from '../../components/mockups/Wordmark.astro';
+import {
+	ESSAYS_URL,
+	INSTAGRAM_URL,
+	LINKEDIN_URL,
+	MOTTO,
+	RECIPES_URL,
+	TAGLINE,
+	X_URL,
+	dottedDate,
+	getHomepageContent,
+} from '../../lib/homepage';
+
+const { essays, recipes, photos } = await getHomepageContent();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<MockupHead
+			title="Film mockup · Lauren Beckman"
+			description={TAGLINE}
+			fonts={['--font-outfit', '--font-newsreader', '--font-italianno']}
+		/>
+	</head>
+	<body class="film">
+		<a class="skip" href="#photography">skip to photographs</a>
+		<MockupSwitcher current="film" />
+
+		<header class="top">
+			<Wordmark href="/mockups/film" class="nav-mark" />
+			<button class="menu-btn" type="button" aria-expanded="false" aria-controls="film-nav">menu</button>
+			<nav id="film-nav" class="nav">
+				<a href="#photography">i photographs</a>
+				<a href="#essays">ii essays</a>
+				<a href="#recipes">iii recipes</a>
+				<a href="/about">about</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero">
+				<figure class="hero-photo">
+					<img
+						src="/images/hero.jpg"
+						alt="Lauren Beckman smiling at Machu Picchu"
+						fetchpriority="high"
+					/>
+				</figure>
+				<div class="hero-copy">
+					<p class="frame">frame 01 · machu picchu</p>
+					<h1><Wordmark /></h1>
+					<p class="motto">{MOTTO}</p>
+					<p class="tagline">{TAGLINE}</p>
+					<a class="btn" href="#photography">see the photographs</a>
+				</div>
+			</section>
+
+			<section id="photography" class="gallery-wrap">
+				<div class="section-head">
+					<p>i</p>
+					<h2>photographs</h2>
+					<p class="sub">an ongoing series, pictures taken.</p>
+				</div>
+				<div class="gallery">
+					{
+						photos.map((photo) => (
+							<figure>
+								<a href={photo.url} target="_blank" rel="noopener noreferrer">
+									<img src={photo.img} alt={photo.caption} loading="lazy" />
+								</a>
+								<figcaption>{photo.caption}</figcaption>
+							</figure>
+						))
+					}
+				</div>
+				<p class="more">
+					<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">more on instagram →</a>
+				</p>
+			</section>
+
+			<section id="essays" class="band">
+				<div class="section-head">
+					<p>ii</p>
+					<h2>essays</h2>
+					<p class="sub">
+						from <a href={ESSAYS_URL} target="_blank" rel="noopener noreferrer">essays written</a>
+					</p>
+				</div>
+				<ol class="titles">
+					{
+						essays.map((essay) => (
+							<li>
+								<a href={essay.link} target="_blank" rel="noopener noreferrer">
+									<span class="when">{dottedDate(essay.isoDate, essay.date)}</span>
+									<span class="name">{essay.title}</span>
+									<span class="snip">{essay.snippet}</span>
+								</a>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<section id="recipes" class="band recipes">
+				<div class="section-head">
+					<p>iii</p>
+					<h2>recipes</h2>
+					<p class="sub">
+						from <a href={RECIPES_URL} target="_blank" rel="noopener noreferrer">recipes written</a>
+					</p>
+				</div>
+				<div class="recipe-strip">
+					{
+						recipes.map((recipe) => (
+							<article>
+								{recipe.image && (
+									<a href={recipe.link} target="_blank" rel="noopener noreferrer">
+										<img src={recipe.image} alt={recipe.title} loading="lazy" />
+									</a>
+								)}
+								<p class="when">{dottedDate(recipe.isoDate, recipe.date)}</p>
+								<h3>
+									<a href={recipe.link} target="_blank" rel="noopener noreferrer">{recipe.title}</a>
+								</h3>
+								<p>{recipe.snippet}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<Wordmark class="foot-mark" />
+			<p>{MOTTO}</p>
+			<p>© {new Date().getFullYear()} lauren beckman</p>
+			<p class="social">
+				<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">instagram</a>
+				<a href={X_URL} target="_blank" rel="noopener noreferrer">x</a>
+				<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">linkedin</a>
+				<a href="/about">about</a>
+			</p>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	.film {
+		--bg: #100f0e;
+		--panel: #181614;
+		--ink: #f3ece3;
+		--muted: #d2c6b8;
+		--line: #3a342e;
+		--accent: #e7c7a4;
+		margin: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: var(--font-outfit), system-ui, sans-serif;
+		font-size: 1.05rem;
+		line-height: 1.6;
+		font-weight: 400;
+	}
+	.film * { box-sizing: border-box; }
+	.film img { max-width: 100%; display: block; }
+	.film a { color: var(--accent); }
+	.film a:focus-visible,
+	.film button:focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 3px;
+	}
+	.film .skip {
+		position: absolute;
+		left: 0.75rem;
+		top: -3rem;
+		background: var(--ink);
+		color: var(--bg);
+		padding: 0.4rem 0.7rem;
+		z-index: 20;
+	}
+	.film .skip:focus { top: 0.5rem; }
+	.film .wordmark {
+		font-family: var(--font-italianno), cursive;
+		font-weight: 400;
+	}
+
+	.film .top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.7rem;
+		padding: 0.85rem 1.1rem;
+		background: #100f0e;
+		border-bottom: 1px solid var(--line);
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	.film .nav-mark { font-size: 2.3rem; color: var(--ink); }
+	.film .menu-btn {
+		border: 1px solid var(--muted);
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		padding: 0.28rem 0.75rem;
+	}
+	.film .nav {
+		display: none;
+		width: 100%;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+	.film .nav.is-open { display: flex; }
+	.film .nav a {
+		color: var(--ink);
+		text-decoration: none;
+		letter-spacing: 0.08em;
+		text-transform: lowercase;
+		font-size: 0.95rem;
+	}
+
+	.film .hero-photo { margin: 0; }
+	.film .hero-photo img {
+		width: 100%;
+		height: min(34vh, 250px);
+		object-fit: cover;
+		object-position: 52% 68%;
+	}
+	.film .hero-copy {
+		padding: 1.1rem 1.2rem 1.5rem;
+		background: var(--panel);
+		border-bottom: 1px solid var(--line);
+	}
+	.film .frame,
+	.film .section-head > p:first-child {
+		margin: 0 0 0.35rem;
+		letter-spacing: 0.16em;
+		text-transform: lowercase;
+		color: var(--accent);
+		font-size: 0.82rem;
+	}
+	.film h1 {
+		margin: 0;
+		font-size: clamp(3rem, 12vw, 6rem);
+		font-weight: 400;
+		line-height: 0.85;
+	}
+	.film h1 .wordmark { color: var(--ink); }
+	.film .motto {
+		margin: 0.7rem 0 0.8rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-style: italic;
+		color: var(--muted);
+	}
+	.film .tagline {
+		margin: 0 0 1.15rem;
+		max-width: 36rem;
+		color: var(--ink);
+	}
+	.film .btn {
+		display: inline-block;
+		border: 1px solid var(--ink);
+		color: var(--ink);
+		text-decoration: none;
+		padding: 0.65rem 1rem;
+	}
+
+	.film .gallery-wrap { padding: 2rem 0 1rem; scroll-margin-top: 4.15rem; }
+	.film .band { scroll-margin-top: 4.15rem; }
+	.film .section-head,
+	.film .more,
+	.film .band {
+		padding-left: 1.2rem;
+		padding-right: 1.2rem;
+	}
+	.film h2 {
+		margin: 0;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-weight: 400;
+		font-size: clamp(2rem, 4vw, 2.8rem);
+	}
+	.film .sub { margin: 0.3rem 0 1rem; color: var(--muted); }
+	.film .gallery {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.35rem;
+		background: #000;
+	}
+	.film .gallery figure { margin: 0; background: #000; }
+	.film .gallery img {
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
+	}
+	.film .gallery figcaption {
+		padding: 0.55rem 1.2rem 0.85rem;
+		color: var(--muted);
+		font-size: 0.92rem;
+		background: var(--bg);
+		border-top: 1px solid var(--line);
+	}
+	.film .more { margin: 0.4rem 0 0; }
+
+	.film .band {
+		padding-top: 2.4rem;
+		padding-bottom: 1.2rem;
+		max-width: 1100px;
+		margin: 0 auto;
+	}
+	.film .titles {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--line);
+	}
+	.film .titles a {
+		display: grid;
+		gap: 0.15rem;
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--line);
+		text-decoration: none;
+		color: inherit;
+	}
+	.film .when {
+		color: var(--muted);
+		font-size: 0.88rem;
+		letter-spacing: 0.08em;
+	}
+	.film .name {
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-size: 1.4rem;
+	}
+	.film .snip { color: var(--muted); }
+
+	.film .recipe-strip {
+		display: grid;
+		gap: 1.2rem;
+	}
+	.film .recipe-strip img {
+		width: 100%;
+		height: 180px;
+		object-fit: cover;
+		margin-bottom: 0.6rem;
+	}
+	.film .recipe-strip h3 {
+		margin: 0.15rem 0 0.3rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-weight: 400;
+		font-size: 1.35rem;
+	}
+	.film .recipe-strip h3 a { color: var(--ink); text-decoration: none; }
+	.film .recipe-strip p { margin: 0; color: var(--muted); }
+
+	.film .foot {
+		margin-top: 2rem;
+		padding: 2.4rem 1.2rem 3rem;
+		text-align: center;
+		border-top: 1px solid var(--line);
+	}
+	.film .foot-mark { font-size: 2.8rem; color: var(--ink); }
+	.film .foot p { margin: 0.3rem 0; color: var(--muted); }
+	.film .social {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	@media (min-width: 860px) {
+		.film .menu-btn { display: none; }
+		.film .nav {
+			display: flex;
+			flex-direction: row;
+			width: auto;
+			gap: 1.3rem;
+		}
+		.film .hero {
+			display: grid;
+			grid-template-columns: 1.25fr 0.75fr;
+			min-height: calc(100vh - 92px);
+		}
+		.film .hero-photo img {
+			height: 100%;
+			min-height: 640px;
+			object-position: 58% 72%;
+		}
+		.film .hero-copy {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding: 2.5rem 2.2rem 2.8rem;
+			border-bottom: 0;
+			border-left: 1px solid var(--line);
+		}
+		.film h1 { font-size: clamp(3.4rem, 12vw, 6rem); }
+		.film .gallery {
+			grid-template-columns: repeat(4, 1fr);
+		}
+		.film .gallery figure:nth-child(1),
+		.film .gallery figure:nth-child(8) {
+			grid-column: span 2;
+		}
+		.film .gallery img,
+		.film .gallery figure:nth-child(1) img,
+		.film .gallery figure:nth-child(8) img {
+			height: 320px;
+		}
+		.film .recipe-strip { grid-template-columns: repeat(2, 1fr); }
+		.film .section-head,
+		.film .more,
+		.film .band {
+			padding-left: 2rem;
+			padding-right: 2rem;
+		}
+		.film .gallery figcaption { padding-left: 0.7rem; padding-right: 0.7rem; }
+	}
+</style>
+
+<script>
+	const button = document.querySelector('.film .menu-btn');
+	const nav = document.getElementById('film-nav');
+	if (button && nav) {
+		const closeMenu = () => {
+			nav.classList.remove('is-open');
+			button.setAttribute('aria-expanded', 'false');
+		};
+		button.addEventListener('click', () => {
+			const open = nav.classList.toggle('is-open');
+			button.setAttribute('aria-expanded', String(open));
+		});
+		nav.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', closeMenu);
+		});
+	}
+</script>

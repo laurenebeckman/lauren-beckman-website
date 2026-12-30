@@ -1,0 +1,80 @@
+---
+interface Props {
+	current: 'index' | 'journal' | 'editorial' | 'film';
+}
+
+const { current } = Astro.props;
+const links = [
+	{ id: 'index', href: '/mockups', label: 'all mockups' },
+	{ id: 'journal', href: '/mockups/journal', label: 'journal' },
+	{ id: 'editorial', href: '/mockups/editorial', label: 'editorial' },
+	{ id: 'film', href: '/mockups/film', label: 'film' },
+] as const;
+---
+
+<nav class="mockup-switcher" aria-label="Homepage mockups">
+	<p>preview only · live site unchanged</p>
+	<ul>
+		{
+			links.map((link) => (
+				<li>
+					<a href={link.href} aria-current={current === link.id ? 'page' : undefined}>
+						{link.label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	.mockup-switcher {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem 1rem;
+		padding: 0.55rem 1rem;
+		background: #1c1916;
+		color: #f6efe6;
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 0.82rem;
+		letter-spacing: 0.02em;
+	}
+
+	.mockup-switcher p {
+		margin: 0;
+		color: #e8dccb;
+	}
+
+	.mockup-switcher ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mockup-switcher a {
+		display: inline-block;
+		padding: 0.28rem 0.7rem;
+		border: 1px solid #6f6458;
+		border-radius: 999px;
+		color: #f6efe6;
+		text-decoration: none;
+	}
+
+	.mockup-switcher a:hover,
+	.mockup-switcher a:focus-visible {
+		background: #f6efe6;
+		color: #1c1916;
+		outline: none;
+	}
+
+	.mockup-switcher a[aria-current='page'] {
+		background: #f6efe6;
+		color: #1c1916;
+		border-color: #f6efe6;
+	}
+</style>

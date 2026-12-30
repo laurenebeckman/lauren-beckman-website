@@ -1,0 +1,153 @@
+---
+import MockupHead from '../../components/mockups/MockupHead.astro';
+import MockupSwitcher from '../../components/mockups/MockupSwitcher.astro';
+import Wordmark from '../../components/mockups/Wordmark.astro';
+import { MOTTO, TAGLINE } from '../../lib/homepage';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<MockupHead
+			title="Homepage mockups · Lauren Beckman"
+			description="Three homepage design mockups for Lauren Beckman."
+			fonts={['--font-fraunces', '--font-source-serif', '--font-allura']}
+		/>
+	</head>
+	<body class="index">
+		<MockupSwitcher current="index" />
+		<main>
+			<p class="kicker">preview pages</p>
+			<h1><Wordmark /></h1>
+			<p class="motto">{MOTTO}</p>
+			<p class="intro">
+				These three homepage mockups are for comparing looks. The live homepage is unchanged.
+				Open each one on a phone and on a computer, then pick the direction that feels most like you.
+			</p>
+			<p class="tagline">{TAGLINE}</p>
+
+			<ol class="cards">
+				<li>
+					<p class="num">01</p>
+					<h2>handwritten journal</h2>
+					<p>
+						Warm paper, a script name, and essays listed like notebook entries.
+						The photo sits beside the words, so nothing covers your face.
+					</p>
+					<a href="/mockups/journal">open the journal mockup</a>
+				</li>
+				<li>
+					<p class="num">02</p>
+					<h2>editorial magazine</h2>
+					<p>
+						A strong grid, magazine-style essays, and recipe cards with photos.
+						The script signature is a small accent under the headline.
+					</p>
+					<a href="/mockups/editorial">open the editorial mockup</a>
+				</li>
+				<li>
+					<p class="num">03</p>
+					<h2>film photographer</h2>
+					<p>
+						A dark, image-first layout with an edge-to-edge gallery and roman-numeral sections.
+						The photo stays clear, and the words sit in a band below it.
+					</p>
+					<a href="/mockups/film">open the film mockup</a>
+				</li>
+			</ol>
+
+			<section class="notes">
+				<h2>small flow notes</h2>
+				<ul>
+					<li>One main button in the hero is easier to follow than three equal buttons.</li>
+					<li>Lowercase labels match the voice of the essays and photo captions.</li>
+					<li>The motto <em>in omnia paratus</em> works as a quiet line under the name.</li>
+					<li>About belongs in the menu and the footer, next to Instagram, X, and LinkedIn.</li>
+					<li>On a phone, the photo should come first with the face fully visible, then the words.</li>
+				</ul>
+				<p><a href="/">back to the current homepage</a></p>
+			</section>
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	.index {
+		margin: 0;
+		background: #f7f1e8;
+		color: #241c16;
+		font-family: var(--font-source-serif), Georgia, serif;
+		font-size: 1.125rem;
+		line-height: 1.65;
+	}
+	.index * { box-sizing: border-box; }
+	.index a { color: #7a3b2e; }
+	.index a:focus-visible {
+		outline: 3px solid #7a3b2e;
+		outline-offset: 3px;
+	}
+	.index .wordmark {
+		font-family: var(--font-allura), cursive;
+		font-weight: 400;
+	}
+	.index main {
+		max-width: 980px;
+		margin: 0 auto;
+		padding: 2.2rem 1.2rem 3.5rem;
+	}
+	.index .kicker {
+		margin: 0;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		font-size: 0.8rem;
+		color: #5a4638;
+	}
+	.index h1 {
+		margin: 0.2rem 0 0;
+		font-size: clamp(3rem, 10vw, 5rem);
+		font-weight: 400;
+		line-height: 0.95;
+	}
+	.index .motto {
+		margin: 0.4rem 0 1rem;
+		font-family: var(--font-fraunces), Georgia, serif;
+		font-style: italic;
+		color: #4a3b30;
+	}
+	.index .intro,
+	.index .tagline { max-width: 40rem; }
+	.index .cards {
+		list-style: none;
+		margin: 2rem 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.index .cards li {
+		background: #fffaf3;
+		border: 1px solid #d8c7b2;
+		padding: 1.2rem 1.15rem 1.3rem;
+	}
+	.index .num {
+		margin: 0;
+		color: #7a3b2e;
+		letter-spacing: 0.12em;
+		font-size: 0.85rem;
+	}
+	.index h2 {
+		margin: 0.2rem 0 0.5rem;
+		font-family: var(--font-fraunces), Georgia, serif;
+		font-weight: 500;
+		font-size: 1.7rem;
+	}
+	.index .cards p { margin: 0 0 0.8rem; }
+	.index .notes {
+		border-top: 1px solid #d8c7b2;
+		padding-top: 1.4rem;
+	}
+	.index .notes ul { padding-left: 1.2rem; }
+	@media (min-width: 860px) {
+		.index .cards { grid-template-columns: repeat(3, 1fr); }
+		.index main { padding-left: 2rem; padding-right: 2rem; }
+	}
+</style>
