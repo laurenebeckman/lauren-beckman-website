@@ -1,0 +1,509 @@
+---
+import MockupHead from '../../components/mockups/MockupHead.astro';
+import MockupSwitcher from '../../components/mockups/MockupSwitcher.astro';
+import Wordmark from '../../components/mockups/Wordmark.astro';
+import {
+	ESSAYS_URL,
+	INSTAGRAM_URL,
+	LINKEDIN_URL,
+	MOTTO,
+	RECIPES_URL,
+	TAGLINE,
+	X_URL,
+	getHomepageContent,
+	lowercaseDate,
+} from '../../lib/homepage';
+
+const { essays, recipes, photos } = await getHomepageContent();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<MockupHead
+			title="Blend mockup · Lauren Beckman"
+			description={TAGLINE}
+			fonts={['--font-newsreader', '--font-source-serif', '--font-pinyon']}
+		/>
+	</head>
+	<body class="blend">
+		<a class="skip" href="#photography">skip to photographs</a>
+		<MockupSwitcher current="blend" />
+
+		<header class="top">
+			<Wordmark href="/mockups/blend" class="nav-mark" />
+			<button class="menu-btn" type="button" aria-expanded="false" aria-controls="blend-nav">menu</button>
+			<nav id="blend-nav" class="nav">
+				<a href="#photography">i photographs</a>
+				<a href="#essays">ii essays</a>
+				<a href="#recipes">iii recipes</a>
+				<a href="/about">about</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="hero">
+				<figure class="hero-photo">
+					<img
+						src="/images/hero.jpg"
+						alt="Lauren Beckman smiling at Machu Picchu"
+						fetchpriority="high"
+					/>
+					<figcaption>machu picchu · frame 01</figcaption>
+				</figure>
+				<div class="hero-copy">
+					<p class="kicker">from the notebook</p>
+					<h1>lauren beckman</h1>
+					<p class="signature"><Wordmark /></p>
+					<p class="motto">{MOTTO}</p>
+					<p class="tagline">{TAGLINE}</p>
+					<div class="hero-actions">
+						<a class="btn" href="#photography">see the photographs</a>
+						<a class="quiet" href="#essays">or read the latest essays</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="photography" class="gallery-section">
+				<div class="section-head">
+					<p>i</p>
+					<h2>photographs</h2>
+					<p class="sub">an ongoing series, pictures taken.</p>
+				</div>
+				<div class="gallery">
+					{
+						photos.map((photo) => (
+							<figure>
+								<a href={photo.url} target="_blank" rel="noopener noreferrer">
+									<img src={photo.img} alt={photo.caption} loading="lazy" />
+								</a>
+								<figcaption>{photo.caption}</figcaption>
+							</figure>
+						))
+					}
+				</div>
+				<p class="more">
+					<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">see more on instagram →</a>
+				</p>
+			</section>
+
+			<section id="essays" class="sheet">
+				<p class="section-num">ii</p>
+				<h2>essays</h2>
+				<p class="lede">
+					dated pages from <a href={ESSAYS_URL} target="_blank" rel="noopener noreferrer">essays written</a>.
+				</p>
+				<ol class="notebook">
+					{
+						essays.map((essay) => (
+							<li>
+								<a href={essay.link} target="_blank" rel="noopener noreferrer">
+									<span class="entry-date">{lowercaseDate(essay.isoDate, essay.date)}</span>
+									<span class="entry-title">{essay.title}</span>
+									<span class="entry-snippet">{essay.snippet}</span>
+								</a>
+							</li>
+						))
+					}
+				</ol>
+				<p class="more">
+					<a href={ESSAYS_URL} target="_blank" rel="noopener noreferrer">read every essay on substack →</a>
+				</p>
+			</section>
+
+			<section id="recipes" class="sheet recipes">
+				<p class="section-num">iii</p>
+				<h2>recipes</h2>
+				<p class="lede">
+					kitchen notes from <a href={RECIPES_URL} target="_blank" rel="noopener noreferrer">recipes written</a>.
+				</p>
+				<div class="recipe-notes">
+					{
+						recipes.map((recipe) => (
+							<article>
+								{recipe.image && (
+									<a href={recipe.link} target="_blank" rel="noopener noreferrer">
+										<img src={recipe.image} alt={recipe.title} loading="lazy" />
+									</a>
+								)}
+								<div>
+									<p class="entry-date">{lowercaseDate(recipe.isoDate, recipe.date)}</p>
+									<h3>
+										<a href={recipe.link} target="_blank" rel="noopener noreferrer">{recipe.title}</a>
+									</h3>
+									<p>{recipe.snippet}</p>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<Wordmark class="foot-mark" />
+			<p>{MOTTO}</p>
+			<p>© {new Date().getFullYear()} lauren beckman</p>
+			<p class="social">
+				<a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">instagram</a>
+				<a href={X_URL} target="_blank" rel="noopener noreferrer">x</a>
+				<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">linkedin</a>
+				<a href="/about">about</a>
+			</p>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	.blend {
+		--paper: #f3e6d0;
+		--paper-deep: #e7d3b4;
+		--ink: #2a2118;
+		--ink-soft: #3f3428;
+		--rule: #b08968;
+		--accent: #6e2433;
+		--line: rgba(90, 64, 36, 0.14);
+		margin: 0;
+		background:
+			linear-gradient(180deg, rgba(255, 248, 236, 0.7), transparent 220px),
+			repeating-linear-gradient(transparent, transparent 31px, var(--line) 32px),
+			var(--paper);
+		color: var(--ink);
+		font-family: var(--font-source-serif), Georgia, serif;
+		font-size: 1.125rem;
+		line-height: 1.7;
+	}
+
+	.blend * { box-sizing: border-box; }
+	.blend img { max-width: 100%; display: block; }
+	.blend a { color: var(--accent); }
+	.blend a:focus-visible,
+	.blend button:focus-visible {
+		outline: 3px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.blend .skip {
+		position: absolute;
+		left: 0.75rem;
+		top: -3rem;
+		background: var(--ink);
+		color: var(--paper);
+		padding: 0.4rem 0.7rem;
+		z-index: 20;
+	}
+	.blend .skip:focus { top: 0.5rem; }
+
+	.blend .wordmark {
+		font-family: var(--font-pinyon), cursive;
+		font-weight: 400;
+	}
+
+	.blend .top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.7rem;
+		padding: 0.75rem 1.1rem;
+		border-bottom: 1px solid var(--rule);
+		background: #f3e6d0;
+		position: sticky;
+		top: 0;
+		z-index: 10;
+	}
+	.blend .nav-mark { font-size: 2.15rem; color: var(--ink); }
+	.blend .menu-btn {
+		border: 1px solid var(--ink);
+		background: transparent;
+		color: var(--ink);
+		font: inherit;
+		padding: 0.28rem 0.75rem;
+	}
+	.blend .nav {
+		display: none;
+		width: 100%;
+		flex-direction: column;
+		gap: 0.65rem;
+		padding: 0.35rem 0 0.5rem;
+	}
+	.blend .nav.is-open { display: flex; }
+	.blend .nav a {
+		color: var(--ink);
+		text-decoration: none;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-size: 1.05rem;
+	}
+
+	.blend .hero { display: grid; }
+	.blend .hero-photo {
+		margin: 0;
+		background: #d9c3a4;
+	}
+	.blend .hero-photo img {
+		width: 100%;
+		height: min(38vh, 300px);
+		object-fit: cover;
+		object-position: 52% 68%;
+	}
+	.blend .hero-photo figcaption {
+		padding: 0.4rem 1.1rem 0.55rem;
+		font-size: 0.92rem;
+		font-style: italic;
+		color: var(--ink-soft);
+		background: var(--paper-deep);
+	}
+	.blend .hero-copy {
+		padding: 1.15rem 1.2rem 1.6rem;
+	}
+	.blend .kicker,
+	.blend .section-num,
+	.blend .section-head > p:first-child {
+		margin: 0 0 0.35rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		letter-spacing: 0.08em;
+		font-size: 0.95rem;
+		color: var(--accent);
+	}
+	.blend h1 {
+		margin: 0;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-weight: 500;
+		font-size: clamp(2.4rem, 8vw, 4.4rem);
+		line-height: 0.98;
+		letter-spacing: -0.03em;
+	}
+	.blend .signature {
+		margin: 0.15rem 0 0;
+	}
+	.blend .signature .wordmark {
+		font-size: 2.3rem;
+		color: var(--ink);
+	}
+	.blend .motto {
+		margin: 0.15rem 0 0.7rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-style: italic;
+		color: var(--ink-soft);
+	}
+	.blend .tagline {
+		margin: 0 0 1rem;
+		max-width: 34rem;
+	}
+	.blend .hero-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.65rem;
+	}
+	.blend .btn {
+		display: inline-block;
+		background: var(--ink);
+		color: #fff8ef;
+		text-decoration: none;
+		padding: 0.72rem 1.1rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+	}
+	.blend .quiet { color: var(--accent); }
+
+	.blend .gallery-section {
+		padding: 2rem 0 1.2rem;
+		scroll-margin-top: 4.4rem;
+	}
+	.blend .section-head,
+	.blend .more,
+	.blend .sheet {
+		padding-left: 1.2rem;
+		padding-right: 1.2rem;
+	}
+	.blend h2 {
+		margin: 0 0 0.35rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-weight: 500;
+		font-size: clamp(2rem, 5vw, 2.9rem);
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+	}
+	.blend .sub,
+	.blend .lede {
+		margin: 0 0 1.1rem;
+		color: var(--ink-soft);
+		max-width: 38rem;
+	}
+	.blend .gallery {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.4rem;
+		background: #2a2118;
+	}
+	.blend .gallery figure {
+		margin: 0;
+		background: var(--paper);
+	}
+	.blend .gallery img {
+		width: 100%;
+		height: 280px;
+		object-fit: cover;
+	}
+	.blend .gallery figcaption {
+		padding: 0.5rem 1.1rem 0.75rem;
+		font-size: 0.95rem;
+		color: var(--ink-soft);
+	}
+	.blend .more { margin: 1rem 0 0; }
+
+	.blend .sheet {
+		max-width: 980px;
+		margin: 0 auto;
+		padding-top: 2.2rem;
+		padding-bottom: 1.2rem;
+		scroll-margin-top: 4.4rem;
+	}
+	.blend .notebook {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--rule);
+	}
+	.blend .notebook a {
+		display: block;
+		padding: 0.95rem 0;
+		border-bottom: 1px dashed var(--rule);
+		text-decoration: none;
+		color: inherit;
+	}
+	.blend .entry-date {
+		display: block;
+		font-size: 0.92rem;
+		font-style: italic;
+		color: var(--ink-soft);
+	}
+	.blend .entry-title {
+		display: block;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-size: 1.4rem;
+		line-height: 1.25;
+		margin: 0.1rem 0;
+	}
+	.blend .entry-snippet { display: block; color: var(--ink-soft); }
+
+	.blend .recipe-notes {
+		display: grid;
+		gap: 1.1rem;
+	}
+	.blend .recipe-notes article {
+		background: #fff8ec;
+		border: 1px solid var(--rule);
+		overflow: hidden;
+	}
+	.blend .recipe-notes img {
+		width: 100%;
+		height: 180px;
+		object-fit: cover;
+	}
+	.blend .recipe-notes div { padding: 0.9rem 1rem 1.05rem; }
+	.blend .recipe-notes h3 {
+		margin: 0.1rem 0 0.35rem;
+		font-family: var(--font-newsreader), Georgia, serif;
+		font-size: 1.4rem;
+		font-weight: 500;
+	}
+	.blend .recipe-notes h3 a { color: var(--ink); text-decoration: none; }
+	.blend .recipe-notes p { margin: 0; }
+
+	.blend .foot {
+		margin-top: 1.6rem;
+		padding: 2.2rem 1.2rem 2.8rem;
+		text-align: center;
+		border-top: 1px solid var(--rule);
+		background: var(--paper-deep);
+	}
+	.blend .foot-mark { font-size: 2.7rem; color: var(--ink); }
+	.blend .foot p { margin: 0.3rem 0; }
+	.blend .social {
+		display: flex;
+		justify-content: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+
+	@media (min-width: 860px) {
+		.blend .menu-btn { display: none; }
+		.blend .nav {
+			display: flex;
+			flex-direction: row;
+			width: auto;
+			gap: 1.2rem;
+			padding: 0;
+		}
+		.blend .hero {
+			grid-template-columns: 1.2fr 0.8fr;
+			min-height: calc(100vh - 96px);
+			align-items: stretch;
+		}
+		.blend .hero-photo {
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+		}
+		.blend .hero-photo img {
+			flex: 1;
+			height: auto;
+			min-height: 560px;
+			object-position: 58% 72%;
+		}
+		.blend .hero-copy {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			padding: 2.6rem 2.4rem;
+			border-left: 1px solid var(--rule);
+		}
+		.blend .gallery {
+			grid-template-columns: repeat(4, 1fr);
+		}
+		.blend .gallery figure:nth-child(1),
+		.blend .gallery figure:nth-child(8) {
+			grid-column: span 2;
+		}
+		.blend .gallery img,
+		.blend .gallery figure:nth-child(1) img,
+		.blend .gallery figure:nth-child(8) img {
+			height: 320px;
+		}
+		.blend .gallery figcaption {
+			padding-left: 0.75rem;
+			padding-right: 0.75rem;
+		}
+		.blend .section-head,
+		.blend .more {
+			padding-left: 2rem;
+			padding-right: 2rem;
+		}
+		.blend .recipe-notes { grid-template-columns: 1fr 1fr; }
+		.blend .sheet {
+			padding-left: 2rem;
+			padding-right: 2rem;
+			scroll-margin-top: 3.8rem;
+		}
+		.blend .gallery-section { scroll-margin-top: 3.8rem; }
+	}
+</style>
+
+<script>
+	const button = document.querySelector('.blend .menu-btn');
+	const nav = document.getElementById('blend-nav');
+	if (button && nav) {
+		const closeMenu = () => {
+			nav.classList.remove('is-open');
+			button.setAttribute('aria-expanded', 'false');
+		};
+		button.addEventListener('click', () => {
+			const open = nav.classList.toggle('is-open');
+			button.setAttribute('aria-expanded', String(open));
+		});
+		nav.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', closeMenu);
+		});
+	}
+</script>

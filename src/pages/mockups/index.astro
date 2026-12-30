@@ -10,7 +10,7 @@ import { MOTTO, TAGLINE } from '../../lib/homepage';
 	<head>
 		<MockupHead
 			title="Homepage mockups · Lauren Beckman"
-			description="Three homepage design mockups for Lauren Beckman."
+			description="Homepage design mockups for Lauren Beckman."
 			fonts={['--font-fraunces', '--font-source-serif', '--font-allura']}
 		/>
 	</head>
@@ -21,7 +21,7 @@ import { MOTTO, TAGLINE } from '../../lib/homepage';
 			<h1><Wordmark /></h1>
 			<p class="motto">{MOTTO}</p>
 			<p class="intro">
-				These three homepage mockups are for comparing looks. The live homepage is unchanged.
+				These homepage mockups are for comparing looks. The live homepage is unchanged.
 				Open each one on a phone and on a computer, then pick the direction that feels most like you.
 			</p>
 			<p class="tagline">{TAGLINE}</p>
@@ -53,6 +53,15 @@ import { MOTTO, TAGLINE } from '../../lib/homepage';
 						The photo stays clear, and the words sit in a band below it.
 					</p>
 					<a href="/mockups/film">open the film mockup</a>
+				</li>
+				<li>
+					<p class="num">04</p>
+					<h2>blend</h2>
+					<p>
+						Editorial type on warm journal paper, with the photographs first.
+						The script signature stays a small accent under the name.
+					</p>
+					<a href="/mockups/blend">open the blend mockup</a>
 				</li>
 			</ol>
 
@@ -147,7 +156,7 @@ import { MOTTO, TAGLINE } from '../../lib/homepage';
 	}
 	.index .notes ul { padding-left: 1.2rem; }
 	@media (min-width: 860px) {
-		.index .cards { grid-template-columns: repeat(3, 1fr); }
+		.index .cards { grid-template-columns: repeat(2, 1fr); }
 		.index main { padding-left: 2rem; padding-right: 2rem; }
 	}
 </style>
