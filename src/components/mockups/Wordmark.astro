@@ -1,0 +1,48 @@
+---
+/**
+ * Site wordmark. Cursive is used here only.
+ *
+ * To swap in Lauren's real handwritten signature later:
+ * 1. Save the SVG as public/images/signature.svg
+ * 2. Pass signatureSrc="/images/signature.svg" wherever <Wordmark /> is used
+ *    (or set DEFAULT_SIGNATURE_SRC below so every mockup picks it up).
+ */
+interface Props {
+	href?: string;
+	class?: string;
+	signatureSrc?: string;
+}
+
+const DEFAULT_SIGNATURE_SRC = '';
+
+const { href, class: className, signatureSrc = DEFAULT_SIGNATURE_SRC } = Astro.props;
+const label = 'Lauren Beckman';
+---
+
+{
+	href ? (
+		<a href={href} class:list={['wordmark', className]} aria-label={label}>
+			{signatureSrc ? <img src={signatureSrc} alt="" /> : label}
+		</a>
+	) : (
+		<span class:list={['wordmark', className]}>
+			{signatureSrc ? <img src={signatureSrc} alt={label} /> : label}
+		</span>
+	)
+}
+
+<style>
+	.wordmark {
+		display: inline-flex;
+		align-items: center;
+		text-decoration: none;
+		color: inherit;
+		line-height: 1;
+	}
+
+	.wordmark img {
+		display: block;
+		height: 1.15em;
+		width: auto;
+	}
+</style>

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /mockups
 
 Sitemap: https://laurenebeckman.com/sitemap-index.xml
